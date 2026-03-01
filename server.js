@@ -15,6 +15,7 @@ app.use(cors({
 // ✅ THEN body parser
 app.use(express.json());
 
+
 // Routes
 app.use('/api', authRoutes);
 
